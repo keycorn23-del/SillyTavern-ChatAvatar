@@ -457,7 +457,7 @@
             setStatus('Đang tải ảnh lên…');
             const path = await uploadImage(source);
             await setChatAvatar(path, 'upload');
-            notify('success', 'Đã đặt avatar cho chat này.');
+            setStatus('Đã đặt avatar cho chat này.');
         } catch (e) {
             console.error('[Chat Avatar]', e);
             setStatus(`Lỗi: ${e.message || e}`, true);
@@ -492,7 +492,7 @@
             <div class="ca-dialog" role="dialog" aria-modal="true" aria-label="Avatar và tên cho chat này">
                 <div class="ca-head">
                     <b>Avatar & tên cho chat này</b>
-                    <button class="ca-x fa-solid fa-xmark" title="Đóng" aria-label="Đóng"></button>
+                    <button class="ca-x" title="Đóng" aria-label="Đóng">✕</button>
                 </div>
                 <div class="ca-chatname"></div>
                 <div class="ca-drop" tabindex="0" title="Bấm để chọn ảnh">
@@ -515,6 +515,7 @@
                     <button class="menu_button ca-apply">Áp dụng</button>
                 </div>
                 <div class="ca-status"></div>
+                <button class="menu_button ca-done"><i class="fa-solid fa-check"></i> Xong</button>
                 <input class="ca-file" type="file" accept="image/*" hidden>
             </div>`;
         document.body.append(modal);
@@ -525,6 +526,7 @@
 
         modal.addEventListener('mousedown', e => { if (e.target === modal) closeModal(); });
         q('.ca-x').addEventListener('click', closeModal);
+        q('.ca-done').addEventListener('click', closeModal);
         q('.ca-upload').addEventListener('click', pick);
         q('.ca-drop').addEventListener('click', pick);
         q('.ca-drop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
@@ -549,7 +551,7 @@
             if (v === getChatName()) return;
             input.blur();
             await setChatName(v, 'manual');
-            notify('success', v ? `Đã đổi tên hiển thị thành “${v}”.` : 'Đã dùng lại tên gốc của thẻ.');
+            setStatus(v ? `Đã đổi tên hiển thị thành “${v}”.` : 'Đã dùng lại tên gốc của thẻ.');
         };
         q('.ca-name-save').addEventListener('click', saveName);
         q('.ca-name').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveName(); } });
