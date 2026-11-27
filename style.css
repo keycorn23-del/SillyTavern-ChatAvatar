@@ -1,10 +1,22 @@
 /* Chat Avatar */
 
+/* Lớp phủ phải có kích thước màn hình TƯỜNG MINH, không dùng inset:0.
+   Một số theme/extension đặt transform + perspective lên <html>; khi đó position:fixed tính theo <html>
+   (cao 0px vì body là fixed) và inset:0 cho lớp phủ cao 0 → hộp thoại lệch ra ngoài màn hình. */
+#ca_modal,
+#ca_zoom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+}
+
 /* Lớp phủ tự cuộn: hộp thoại cao hơn màn hình (điện thoại, chữ to) vẫn cuộn tới được mọi phần.
    Không dùng align-items:center vì khi tràn, phần đầu sẽ bị đẩy lên trên mép và không cuộn tới được. */
 #ca_modal {
-    position: fixed;
-    inset: 0;
     z-index: 10050;
     display: flex;
     padding: 16px;
@@ -157,8 +169,6 @@
 
 /* Phóng to avatar */
 #ca_zoom {
-    position: fixed;
-    inset: 0;
     z-index: 10060;
     display: flex;
     align-items: center;
